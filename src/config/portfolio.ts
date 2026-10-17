@@ -110,6 +110,16 @@ const projectFacts = [
     status: "live" as const,
     links: [{ href: "/demo/konkurs-bot" }, { href: "https://t.me/konkursga_qoshil_bot" }],
   },
+  {
+    id: "sport-pit",
+    tags: ["Node.js", "PostgreSQL (Neon)", "Render", "Bot API", "Telegram Mini App"],
+    image: "/projects/sport-pit.svg",
+    video: "",
+    gallery: [] as string[],
+    metric: "[RAQAM]",
+    status: "demo" as const,
+    links: [{ href: "https://proteino-demo.onrender.com" }],
+  },
 ];
 
 const messages = {
@@ -240,6 +250,14 @@ const messages = {
           "Yopiq Telegram kanal uchun taklif boti. Har bir foydalanuvchiga shaxsiy taklif havolasi beradi, kim nechta odam qo'shganini hisoblaydi. Konkurs va vebinar rejimlari, admin Mini App va CSV eksport bor. Haqiqiy Telegram kanali uchun moslashtirilgan va hozir ishlatilmoqda.",
         result: "takliflar hisoblanadi, admin reytingni va CSV eksportni ko'radi",
         linkLabels: ["Saytdagi demo", "Botni ochish"],
+      },
+      {
+        title: "Sport Pit — sport ozuqalari do'koni",
+        summary:
+          "Sport ozuqalari uchun onlayn do'kon: sayt va Telegram Mini App sifatida ishlaydi. Kategoriyali katalog, chegirma, eski narx va reyting, savat va buyurtma. Buyurtma Telegram botga va filial guruhiga holat tugmalari bilan tushadi. 7 ta filial, mijoz eng yaqin filialdan boshlaydi. Egasi, filial admini va xodim rollari, filiallarni solishtiruvchi egasi paneli, Sport Pit Club bonus ballari. UZ/RU admin panelda rasmli mahsulotlar, mijozlar va hisobotlar.",
+        result:
+          "namuna demo: 52 ta namuna mahsulot bilan katalogdan filial guruhidagi buyurtmagacha bo'lgan oqim ko'rsatiladi",
+        linkLabels: ["Demoni ochish"],
       },
     ],
     ticker:
@@ -385,6 +403,14 @@ const messages = {
           "Бот приглашений для закрытого Telegram-канала. Даёт каждому личную ссылку и считает, сколько людей он привёл. Есть режимы конкурса и вебинара, админ Mini App и экспорт CSV. Настроен под реальный Telegram-канал и используется в работе.",
         result: "приглашения считаются, администратор видит рейтинг и экспорт CSV",
         linkLabels: ["Демо на сайте", "Открыть бота"],
+      },
+      {
+        title: "Sport Pit — магазин спортивного питания",
+        summary:
+          "Онлайн-магазин спортивного питания: работает как сайт и как Telegram Mini App. Каталог по категориям, скидки, старая цена и рейтинг, корзина и заказ. Заказ приходит в Telegram-бот и в группу филиала с кнопками статуса. 7 филиалов, покупатель начинает с ближайшего. Роли владельца, админа филиала и сотрудника, панель владельца со сравнением филиалов, бонусные баллы Sport Pit Club. Админ-панель на UZ/RU: товары с фото, клиенты и отчёты.",
+        result:
+          "демо-образец: на 52 тестовых товарах показан путь от каталога до заказа в группе филиала",
+        linkLabels: ["Открыть демо"],
       },
     ],
     ticker:
