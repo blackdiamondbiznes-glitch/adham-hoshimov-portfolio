@@ -110,10 +110,42 @@ export function publicAppHost(hostHeader) {
  * request host / X-Forwarded-Host. Never prefer request Host on a published
  * app — Envoy rewrites it to `*.vercel.app`.
  */
-export function resolvePublicHost(hostHeader) {
-  return (
-    publicAppHost(process.env?.VITE_PUBLIC_HOSTNAME) || publicAppHost(hostHeader)
-  );
+/**
+ * Share host pinned in site.json. Unlike `publicAppHost`, this allows a
+ * public `*.vercel.app` when that hostname is the site people actually open.
+ * Grok's own envoy hosts stay blocked unless a portfolio sets this on purpose.
+ */
+export function pinnedPublicHost(value) {
+  const host = String(value ?? "")
+    .trim()
+    .toLowerCase()
+    .replace(/^https?:\/\//, "")
+    .split("/")[0]
+    .split(":")[0];
+  if (!host || !/^[a-z0-9.-]+$/.test(host) || !host.includes(".")) return "";
+  if (/^\d{1,3}(?:\.\d{1,3}){3}$/.test(host)) return "";
+  return host;
+}
+
+function bareHost(hostHeader) {
+  return String(hostHeader ?? "")
+    .split(",")[0]
+    .trim()
+    .split(":")[0]
+    .toLowerCase();
+}
+
+export function resolvePublicHost(hostHeader, site = {}) {
+  const fromEnv = publicAppHost(process.env?.VITE_PUBLIC_HOSTNAME);
+  if (fromEnv) return fromEnv;
+  const request = publicAppHost(hostHeader);
+  if (request) return request;
+  // A pinned *.vercel.app host is used only when the request itself is that
+  // host. Other vercel.app names, and requests with no host, stay imageless.
+  const pinned = pinnedPublicHost(site.publicHost);
+  const raw = bareHost(hostHeader);
+  if (pinned && raw && pinned === raw) return pinned;
+  return "";
 }
 
 export function isInstallQuery(url) {
@@ -347,7 +379,7 @@ export function grokOgHeadTags({
   cwd = process.cwd(),
 } = {}) {
   const title = resolveOgTitle(site, appName, host, documentTitle);
-  const publicHost = resolvePublicHost(host);
+  const publicHost = resolvePublicHost(host, site);
   const tags = [
     `<meta name="twitter:card" content="summary_large_image">`,
     `<meta property="og:title" content="${escapeHtml(title)}">`,

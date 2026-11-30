@@ -13,17 +13,16 @@ Sen Adham Hoshimovning shaxsiy portfolio saytini yaratyapsan. U Full-stack dastu
 - Hero: katta ism va kasb, orqada sekin harakatlanadigan gradient yoki nuqtali/to'rli fon. Kasb matnida yozuv animatsiyasi ("Telegram botlar", "ERP tizimlar", "Mini App'lar").
 - Scroll qilganda bo'limlar silliq paydo bo'ladi (fade + yuqoriga siljish).
 - Loyiha kartalari: sichqoncha olib borilganda yengil 3D qiyalik va yorug'lik (spotlight) effekti.
-- Ko'nikmalar: "bento grid" ko'rinishida, texnologiya ikonkalari bilan.
+- Texnologiya faqat loyiha kartasidagi belgilarda. Alohida ko'nikmalar panjarasi va yuguruvchi texnologiya qatori yo'q.
 - Sichqoncha ortidan ergashadigan yumshoq yorug'lik (faqat desktopda).
 - Animatsiyalar tez va yengil bo'lsin (0.3–0.6 s). `prefers-reduced-motion` yoqilgan bo'lsa, o'chsin.
 
 ## Bo'limlar
 1. Hero: ism, kasb, bir qatorli shior, ikki tugma ("Loyihalarni ko'rish", "Telegram'da yozish").
-2. Men haqimda: qisqa matn va profil rasmi.
-3. Ko'nikmalar.
-4. Xizmatlar.
-5. Loyihalar: har biri rasm, tavsif, texnologiya teglari, video va tugmalar bilan.
-6. Aloqa: katta, ko'zga tashlanadigan Telegram tugmasi va telefon.
+2. Men haqimda: birinchi gap — hozir ishlab turgan tizimlar. O'qish bir qator.
+3. Xizmatlar: faqat uchta — Telegram bot, Telegram Mini App, ichki boshqaruv tizimi.
+4. Loyihalar: har biri rasm, tavsif, texnologiya teglari va tugmalar bilan. Briket bitta case study (egasi, agent, mijoz).
+5. Aloqa: katta, ko'zga tashlanadigan Telegram tugmasi va telefon.
 
 ## Texnik talablar
 - Barcha kontent bitta faylda: `src/config/portfolio.ts`. Matn, rasm va video havolalarini faqat shu yerdan o'zgartirish mumkin bo'lsin.
@@ -41,14 +40,14 @@ Sen Adham Hoshimovning shaxsiy portfolio saytini yaratyapsan. U Full-stack dastu
 
 ## Kontent
 - Ism: Adham Hoshimov. Kasb: Full-stack dasturchi.
-- Men haqimda: biznes uchun amaliy veb-ilovalar, Telegram botlar va Mini App'lar yaratadi. Loyihani g'oyadan ishga tushirishgacha olib boradi. Cursor va Grok Build kabi AI vositalaridan faol foydalanadi.
-- Ko'nikmalar: React, TypeScript, Vite, HTML/CSS, JavaScript; Python (FastAPI, aiogram), Node.js; PostgreSQL (Neon), SQLite; Telegram Bot API, Mini App, webhook; Render, Vercel, GitHub, Cursor, Grok Build.
-- Xizmatlar: Telegram bot yaratish; Telegram Mini App; kichik biznes uchun ERP/CRM; kafe va restoranlar uchun QR menyu va buyurtma tizimi; landing va portfolio saytlar; deploy va texnik qo'llab-quvvatlash.
+- Men haqimda: birinchi gap — 4 ta tizim real biznesda ishlatilmoqda. Najot Ta'lim va Mohirdev bitta qator. Ko'nikmalar bo'limi yo'q. Cursor va Grok Build sahifada ko'rinmaydi.
+- Xizmatlar: faqat Telegram bot, Telegram Mini App, ichki boshqaruv tizimi. Landing, portfolio sayt va alohida "joylash" xizmati yo'q. QR menyu Mini App tavsifida.
 - Loyihalar:
-  1. Soyabon kafe. https://prism-cap-harbor-gem.grok.me. Stoldagi QR orqali menyu va buyurtma, onlayn buyurtma, ofitsiant, oshxona, kassir, admin va egasi panellari, stollar xaritasi, kunni yopish hisoboti, PWA. Teglar: React, TypeScript, Vite, PostgreSQL, PWA.
-  2. Briket ERP. https://briket-erp.onrender.com, GitHub: https://github.com/blackdiamondbiznes-glitch/briket-erp. Briket (ko'mir) yetkazib berish biznesi uchun ERP tizimi.
-  3. Briket Mini App. Briket ko'mir yetkazib berish uchun Telegram Mini App, B2B savdo agentlari uchun. Repo yopiq, GitHub tugmasi yo'q.
-  4. Telegram konkurs bot. https://t.me/konkursga_qoshil_bot. Yopiq kanal uchun taklif boti: har bir foydalanuvchiga shaxsiy havola, takliflarni hisoblash, konkurs va vebinar rejimlari, admin Mini App, CSV eksport. Teglar: Python, aiogram 3, FastAPI, PostgreSQL (Neon), Render.
+  1. Briket — bitta case study. Egasi, agent, mijoz. Asosiy tugmalar saytdagi demo: /demo/briket-erp va /demo/briket-mini-app. Jonli tizim va mijoz sahifasi ikkinchi havola, birinchi ochilish sekin bo'lishi mumkin deb yoziladi. Mijozning GitHub reposiga havola qo'yilmaydi.
+  2. Telegram konkurs bot. Asosiy tugma /demo/konkurs-bot. Bot: https://t.me/konkursga_qoshil_bot.
+  3. Soyabon kafe — namuna, haqiqiy kafe ishlatmaydi. https://prism-cap-harbor-gem.grok.me.
+  4. Sport Pit — namuna. Jonli demo sekin ochilishi mumkin.
+- Raqam o'ylab topilmaydi. projects[].metric bo'sh qoladi, toki egasi haqiqiy ko'rsatkich bermagunicha.
 - Aloqa: Telegram https://t.me/Khoshimov_Adkham (asosiy), telefon +998 97 633 03 30 (`tel:+998976330330`).
 - Rasm va video havolalari hozircha bo'sh (`""`). Keyin men qo'shaman.
 

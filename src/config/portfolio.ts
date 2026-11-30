@@ -16,11 +16,15 @@ export type Locale = "uz" | "ru";
 export type PortfolioLink = {
   label: string;
   href: string;
+  /** Birinchi ochilish sekin bo'lishi mumkin (uyqudagi server). */
+  slow?: boolean;
+  /** Asosiy tugma. Saytdagi demo shu bo'ladi. */
+  primary?: boolean;
 };
 
-export type SkillGroup = {
+export type ProjectRole = {
   title: string;
-  items: string[];
+  detail: string;
 };
 
 export type ServiceView = {
@@ -40,21 +44,44 @@ export type ProjectView = {
   video: string;
   gallery: string[];
   links: PortfolioLink[];
+  roles: readonly ProjectRole[];
+  featured: boolean;
   status: "demo" | "live";
   closed?: boolean;
 };
 
-const skillItems = [
-  ["React", "TypeScript", "Vite", "HTML/CSS", "JavaScript"],
-  ["Python (FastAPI, aiogram)", "Node.js", "Express"],
-  ["PostgreSQL (Neon)", "SQLite", "Supabase"],
-  ["Bot API", "Telegram Mini App", "webhook"],
-  ["Render", "Vercel", "GitHub", "Cursor", "Grok Build"],
-];
-
-const servicePrices = ["[NARX]", "[NARX]", "[NARX]", "[NARX]", "[NARX]", "[NARX]", "[NARX]"];
+const servicePrices = ["[NARX]", "[NARX]", "[NARX]"];
 
 const projectFacts = [
+  {
+    id: "briket",
+    tags: ["Node.js", "Express", "PostgreSQL", "React", "Telegram Mini App"],
+    image: "/projects/briket-erp.jpg",
+    video: "",
+    gallery: [] as string[],
+    metric: "[RAQAM]",
+    status: "live" as const,
+    featured: true,
+    links: [
+      { href: "/demo/briket-erp", primary: true },
+      { href: "/demo/briket-mini-app", primary: true },
+      { href: "https://briket-erp.onrender.com", slow: true },
+      { href: "https://briket-erp.onrender.com/mijoz", slow: true },
+    ],
+  },
+  {
+    id: "konkurs-bot",
+    tags: ["Python", "aiogram 3", "FastAPI", "PostgreSQL (Neon)"],
+    image: "/projects/konkurs-bot.jpg",
+    video: "",
+    gallery: [] as string[],
+    metric: "[RAQAM]",
+    status: "live" as const,
+    links: [
+      { href: "/demo/konkurs-bot", primary: true },
+      { href: "https://t.me/konkursga_qoshil_bot" },
+    ],
+  },
   {
     id: "soyabon",
     tags: ["React", "TypeScript", "Vite", "PostgreSQL", "PWA"],
@@ -63,62 +90,17 @@ const projectFacts = [
     gallery: [] as string[],
     metric: "[RAQAM]",
     status: "demo" as const,
-    links: [{ href: "https://prism-cap-harbor-gem.grok.me" }],
-  },
-  {
-    id: "briket-erp",
-    tags: ["Node.js", "Express", "PostgreSQL"],
-    image: "/projects/briket-erp.jpg",
-    video: "",
-    gallery: [] as string[],
-    metric: "[RAQAM]",
-    status: "live" as const,
-    links: [
-      { href: "/demo/briket-erp" },
-      { href: "https://briket-erp.onrender.com" },
-      { href: "https://github.com/blackdiamondbiznes-glitch/briket-erp" },
-    ],
-  },
-  {
-    id: "briket-mijoz",
-    tags: ["React", "Telegram"],
-    image: "/projects/briket-mijoz.jpg",
-    video: "",
-    gallery: [] as string[],
-    metric: "[RAQAM]",
-    status: "live" as const,
-    links: [{ href: "https://briket-erp.onrender.com/mijoz" }],
-  },
-  {
-    id: "briket-mini",
-    tags: ["React", "Vite", "Tailwind", "Supabase", "Telegram Mini App"],
-    image: "/projects/briket-mini-app.jpg",
-    video: "",
-    gallery: [] as string[],
-    metric: "[RAQAM]",
-    status: "live" as const,
-    closed: true,
-    links: [{ href: "/demo/briket-mini-app" }],
-  },
-  {
-    id: "konkurs-bot",
-    tags: ["Python", "aiogram 3", "FastAPI", "PostgreSQL (Neon)", "Render"],
-    image: "/projects/konkurs-bot.jpg",
-    video: "",
-    gallery: [] as string[],
-    metric: "[RAQAM]",
-    status: "live" as const,
-    links: [{ href: "/demo/konkurs-bot" }, { href: "https://t.me/konkursga_qoshil_bot" }],
+    links: [{ href: "https://prism-cap-harbor-gem.grok.me", primary: true }],
   },
   {
     id: "sport-pit",
-    tags: ["Node.js", "PostgreSQL (Neon)", "Render", "Bot API", "Telegram Mini App"],
+    tags: ["Node.js", "PostgreSQL (Neon)", "Bot API", "Telegram Mini App"],
     image: "/projects/sport-pit.svg",
     video: "",
     gallery: [] as string[],
     metric: "[RAQAM]",
     status: "demo" as const,
-    links: [{ href: "https://proteino-demo.onrender.com" }],
+    links: [{ href: "https://proteino-demo.onrender.com", slow: true }],
   },
 ];
 
@@ -131,58 +113,52 @@ const messages = {
     seo: {
       title: "Adham Hoshimov — full-stack dasturchi",
       description:
-        "Muammoni tinglab, yechimni taklif qilaman va uni ishlaydigan tizimga aylantiraman.",
+        "Kichik biznes uchun Telegram bot, Mini App va ichki boshqaruv tizimi. 4 ta tizim hozir ishlatilmoqda.",
     },
     telegramLabel: "Telegram'da yozish",
     aboutTitle: "Biznes uchun bot, Mini App va ERP yaratuvchi dasturchi",
     aboutLead:
-      "Najot Ta'lim va Mohirdev'da full-stack dasturlashni tamomlaganman. Kichik va o'rta biznes uchun ERP tizimlar, Telegram botlar va Mini App'lar yarataman. Loyihalar bo'limida namuna sifatidagi loyihalarni ko'rishingiz mumkin.",
-    aboutLeadLink: "Loyihalar bo'limida",
+      "Hozir 4 ta tizim real biznesda ishlatilmoqda: Briket boshqaruvi, mijoz buyurtma sahifasi, savdo agenti Mini App va Telegram konkurs boti. Najot Ta'lim va Mohirdev'da full-stack dasturlashni tamomlaganman.",
+    aboutLeadLink: "4 ta tizim",
     aboutPoints: [
       {
-        title: "Ishlab turgan tizimlar",
-        detail:
-          "Briket ERP, Black Diamond buyurtma sahifasi, Briket Mini App va Telegram konkurs boti real biznesda ishlatilmoqda.",
+        title: "Egasi",
+        detail: "Briketda ombor, buyurtma, to'lov va jo'natma bitta paneldan ko'rinadi.",
       },
       {
-        title: "Haqiqiy kanal uchun bot",
-        detail:
-          "Konkurs boti haqiqiy Telegram kanali uchun moslashtirilgan va hozir shu kanalda ishlatilmoqda.",
+        title: "Agent va mijoz",
+        detail: "Savdo agenti Telegramda ishlaydi. Mijoz katalog sahifasidan buyurtma yuboradi.",
       },
       {
-        title: "Kafe tizimi demosi",
-        detail:
-          "Kafe va restoran tizimi to'liq ishlaydigan demo. Haqiqiy kafe undan foydalanmaydi.",
+        title: "Kanal",
+        detail: "Konkurs boti haqiqiy Telegram kanalida takliflarni sanaydi.",
       },
     ],
-    aboutClose: "Ishlab turgan 4 ta tizim real biznesda ishlatilmoqda.",
+    aboutClose: "Kafe va Sport Pit namunadir. Haqiqiy biznes ulardan foydalanmaydi.",
     ageLabel: "yosh",
     aboutKicker: "Haqimda",
     summaryLabel: "Xulosa",
     nav: [
       { id: "haqimda", label: "Haqimda" },
-      { id: "konikmalar", label: "Ko'nikmalar" },
       { id: "xizmatlar", label: "Xizmatlar" },
       { id: "loyihalar", label: "Loyihalar" },
       { id: "aloqa", label: "Aloqa" },
     ],
-    skillTitles: ["Frontend", "Backend", "Ma'lumotlar bazasi", "Telegram", "Joylash va vositalar"],
-    skillsKicker: "Ko'nikmalar",
-    skillsTitle: "Ko'nikmalar",
-    chipsLabel: "Ko'nikmalar",
-    techLabel: "Texnologiyalar",
     servicesKicker: "Xizmatlar",
     servicesTitle: "Xizmatlar",
     services: [
-      { title: "Telegram bot yaratish", detail: "Konkurs, taklif, buyurtma va xabar yuborish botlari." },
-      { title: "Telegram Mini App", detail: "Telegram ichida ochiladigan amaliy veb-ilovalar." },
-      { title: "ERP va CRM", detail: "Kichik biznes uchun ichki boshqaruv tizimlari." },
-      { title: "QR menyu va buyurtma", detail: "Kafe va restoranlar uchun stol QR, menyu va buyurtma." },
-      { title: "Landing sahifa", detail: "Mahsulot yoki xizmat uchun tanishuv sahifasi." },
-      { title: "Joylash va qo'llab-quvvatlash", detail: "Domen ulash, serverga chiqarish va texnik yordam." },
       {
-        title: "Portfolio sayt yaratish",
-        detail: "Dasturchi, dizayner va mutaxassislar uchun zamonaviy shaxsiy portfolio sayt.",
+        title: "Telegram bot",
+        detail: "Konkurs, taklif, buyurtma va xabar yuborish botlari.",
+      },
+      {
+        title: "Telegram Mini App",
+        detail:
+          "Telegram ichidagi ilova: katalog, buyurtma va savdo agenti paneli. Kafe uchun stol QR ham shu yerga kiradi.",
+      },
+      {
+        title: "Ichki boshqaruv tizimi",
+        detail: "Ombor, buyurtma, to'lov va jo'natma. Kichik biznes uchun ERP.",
       },
     ],
     demoBadge: "Demo loyiha",
@@ -213,55 +189,60 @@ const messages = {
     projectsTitle: "Loyihalar",
     projectsButton: "Loyihalarni ko'rish",
     resultLabel: "Natija",
+    sampleLabel: "Namuna",
+    slowNote: "Birinchi ochilish sekinroq bo'lishi mumkin — server uxlab qolgan bo'ladi.",
     closedLabel: "Yopiq loyiha",
     videoLabel: "Videoni ko'rish",
     projects: [
       {
-        title: "Kafe/restoran tizimi",
+        title: "Briket — ishlab chiqarish va yetkazish",
         summary:
-          "Kafe uchun to'liq tizim. Stoldagi QR orqali menyu va buyurtma, onlayn buyurtma, ofitsiant, oshxona, kassir, admin va egasi uchun alohida panellar, stollar xaritasi va kunni yopish hisoboti. Telefonga ilova sifatida o'rnatiladi (PWA).",
-        result:
-          "to'liq ishlaydigan demo: QR buyurtmadan kunni yopish hisobotigacha bo'lgan oqim ko'rsatiladi",
-        linkLabels: ["Demoni ochish"],
-      },
-      {
-        title: "Briket ERP",
-        summary:
-          "Briket (ko'mir) ishlab chiqarish va yetkazib berish biznesi uchun ERP tizimi. Xom ashyo, mahsulot va partiyalar, qadoqlash, mijoz va hamkorlar, buyurtmalar, to'lovlar, jo'natmalar hamda xarajatlar bitta tizimda.",
-        result: "xom ashyo, buyurtma, to'lov va jo'natma bitta tizimda yuritiladi",
-        linkLabels: ["Saytdagi demo", "Jonli tizim", "GitHub"],
-      },
-      {
-        title: "Black Diamond — Buyurtma",
-        summary:
-          "Briket mijozlari uchun haqiqiy buyurtma sahifasi. Katalog, miqdor va savat shu yerda. Sahifa o'zi ishlab turgan tizimga ulangan.",
-        result: "mijoz katalogdan miqdor tanlab savatga soladi va buyurtma yuboradi",
-        linkLabels: ["Jonli tizim"],
-      },
-      {
-        title: "Briket Mini App",
-        summary: "Briket ko'mir yetkazib berish uchun Telegram Mini App, B2B savdo agentlari uchun.",
-        result: "savdo agentlari buyurtma va qarzni Telegram ichida yuritadi",
-        linkLabels: ["Saytdagi demo"],
+          "Ko'mir briketi biznesi uchun ishlab turgan tizim. Xom ashyo, qadoqlash, mijoz, buyurtma, to'lov va jo'natma shu yerda. Egasi, savdo agenti va mijoz bir tizimning uch tomoni.",
+        result: "Egasi, agent va mijozning ishi bitta tizimda tutashadi.",
+        roles: [
+          {
+            title: "Egasi",
+            detail: "Ombor, partiya, buyurtma, to'lov va jo'natmani paneldan ko'radi.",
+          },
+          {
+            title: "Agent",
+            detail: "Buyurtma va qarzni Telegram Mini App ichida yuritadi.",
+          },
+          {
+            title: "Mijoz",
+            detail: "Katalogdan miqdor tanlab buyurtma yuboradi.",
+          },
+        ],
+        linkLabels: ["Egasi demosi", "Agent demosi", "Jonli tizim", "Mijoz sahifasi"],
       },
       {
         title: "Telegram konkurs bot",
         summary:
-          "Yopiq Telegram kanal uchun taklif boti. Har bir foydalanuvchiga shaxsiy taklif havolasi beradi, kim nechta odam qo'shganini hisoblaydi. Konkurs va vebinar rejimlari, admin Mini App va CSV eksport bor. Haqiqiy Telegram kanali uchun moslashtirilgan va hozir ishlatilmoqda.",
-        result: "takliflar hisoblanadi, admin reytingni va CSV eksportni ko'radi",
+          "Yopiq Telegram kanal uchun taklif boti. Har bir odamga shaxsiy havola beradi. Konkurs va vebinar rejimlari, admin Mini App va CSV eksport bor. Haqiqiy kanalda ishlatilmoqda.",
+        result: "Kanal takliflarni shu bot orqali sanaydi. Admin reyting va CSV ni o'zidan oladi.",
+        roles: [],
         linkLabels: ["Saytdagi demo", "Botni ochish"],
+      },
+      {
+        title: "Kafe/restoran tizimi",
+        summary:
+          "Kafe uchun to'liq namuna. Stoldagi QR, onlayn buyurtma, ofitsiant, oshxona, kassir, admin va egasi panellari, stollar xaritasi va kunni yopish hisoboti. Telefonga ilova sifatida o'rnatiladi (PWA).",
+        result:
+          "QR buyurtmadan kunni yopish hisobotigacha bo'lgan yo'l ochiladi. Haqiqiy kafe ishlatmaydi.",
+        roles: [],
+        linkLabels: ["Demoni ochish"],
       },
       {
         title: "Sport Pit — sport ozuqalari do'koni",
         summary:
-          "Sport ozuqalari uchun onlayn do'kon: sayt va Telegram Mini App sifatida ishlaydi. Kategoriyali katalog, chegirma, eski narx va reyting, savat va buyurtma. Buyurtma Telegram botga va filial guruhiga holat tugmalari bilan tushadi. 7 ta filial, mijoz eng yaqin filialdan boshlaydi. Egasi, filial admini va xodim rollari, filiallarni solishtiruvchi egasi paneli, Sport Pit Club bonus ballari. UZ/RU admin panelda rasmli mahsulotlar, mijozlar va hisobotlar.",
+          "Sport ozuqalari do'konining namunasi: sayt va Telegram Mini App. Katalog, chegirma, savat, 7 ta filial, buyurtma filial guruhiga tushadi. Egasi, filial admini va xodim rollari, bonus ballar, UZ/RU admin.",
         result:
-          "namuna demo: 52 ta namuna mahsulot bilan katalogdan filial guruhidagi buyurtmagacha bo'lgan oqim ko'rsatiladi",
+          "52 ta sinov mahsuloti bilan katalogdan filial guruhidagi buyurtmagacha yo'l ochiladi. Haqiqiy do'kon ishlatmaydi.",
+        roles: [],
         linkLabels: ["Demoni ochish"],
       },
     ],
-    ticker:
-      "Telegram botlar  •  Mini App  •  ERP tizimlar  •  Kafe va restoran tizimlari  •  Portfolio saytlar  •  ",
+    ticker: "Telegram botlar  •  Mini App  •  Ichki boshqaruv tizimlari  •  ",
     contactKicker: "Aloqa",
     contactTitle:
       "Biznes jarayonlaringizni tartibga solish va raqamlashtirishni boshlaymizmi? Menga Telegram'da yozing.",
@@ -286,57 +267,52 @@ const messages = {
     seo: {
       title: "Adham Hoshimov — full-stack разработчик",
       description:
-        "Выслушиваю задачу, предлагаю решение и превращаю его в рабочую систему.",
+        "Telegram-бот, Mini App и внутренняя система для небольшого бизнеса. 4 системы сейчас в работе.",
     },
     telegramLabel: "Написать в Telegram",
     aboutTitle: "Разработчик ботов, Mini App и ERP для бизнеса",
     aboutLead:
-      "Я закончил курсы full-stack разработки в Najot Ta'lim и Mohirdev. Создаю ERP-системы, Telegram-боты и Mini App для малого и среднего бизнеса. Примеры работ — в разделе «Проекты».",
-    aboutLeadLink: "«Проекты»",
+      "Сейчас 4 системы используются в реальном бизнесе: управление Briket, страница заказа, Mini App агента и бот конкурса. Курсы full-stack я закончил в Najot Ta'lim и Mohirdev.",
+    aboutLeadLink: "4 системы",
     aboutPoints: [
       {
-        title: "Работающие системы",
-        detail:
-          "Briket ERP, страница заказа Black Diamond, Briket Mini App и Telegram-бот конкурса используются в реальном бизнесе.",
+        title: "Владелец",
+        detail: "В Briket склад, заказы, оплаты и отгрузки видны с одной панели.",
       },
       {
-        title: "Бот для реального канала",
-        detail: "Бот конкурса настроен под реальный Telegram-канал и сейчас используется в этом канале.",
+        title: "Агент и клиент",
+        detail: "Агент работает в Telegram. Клиент отправляет заказ со страницы каталога.",
       },
       {
-        title: "Демо системы кафе",
-        detail:
-          "Система для кафе и ресторана — полностью рабочее демо. Настоящее кафе ей не пользуется.",
+        title: "Канал",
+        detail: "Бот конкурса считает приглашения в реальном Telegram-канале.",
       },
     ],
-    aboutClose: "Четыре работающие системы используются в реальном бизнесе.",
+    aboutClose: "Кафе и Sport Pit — образцы. Настоящий бизнес ими не пользуется.",
     ageLabel: "лет",
     aboutKicker: "Обо мне",
     summaryLabel: "Итог",
     nav: [
       { id: "haqimda", label: "Обо мне" },
-      { id: "konikmalar", label: "Навыки" },
       { id: "xizmatlar", label: "Услуги" },
       { id: "loyihalar", label: "Проекты" },
       { id: "aloqa", label: "Контакты" },
     ],
-    skillTitles: ["Frontend", "Backend", "База данных", "Telegram", "Размещение и инструменты"],
-    skillsKicker: "Навыки",
-    skillsTitle: "Навыки",
-    chipsLabel: "Навыки",
-    techLabel: "Технологии",
     servicesKicker: "Услуги",
     servicesTitle: "Услуги",
     services: [
-      { title: "Telegram-бот", detail: "Боты для конкурсов, приглашений, заказов и рассылок." },
-      { title: "Telegram Mini App", detail: "Практичные веб-приложения внутри Telegram." },
-      { title: "ERP и CRM", detail: "Внутренние системы управления для небольшого бизнеса." },
-      { title: "QR-меню и заказы", detail: "QR на столе, меню и заказы для кафе и ресторанов." },
-      { title: "Лендинг", detail: "Страница знакомства с продуктом или услугой." },
-      { title: "Запуск и поддержка", detail: "Домен, выкладка на сервер и техническая помощь." },
       {
-        title: "Сайт-портфолио",
-        detail: "Современный личный сайт для разработчиков, дизайнеров и специалистов.",
+        title: "Telegram-бот",
+        detail: "Боты для конкурсов, приглашений, заказов и рассылок.",
+      },
+      {
+        title: "Telegram Mini App",
+        detail:
+          "Приложение внутри Telegram: каталог, заказ и панель торгового агента. QR на столе кафе тоже сюда.",
+      },
+      {
+        title: "Внутренняя система",
+        detail: "Склад, заказы, оплаты и отгрузки. ERP для небольшого бизнеса.",
       },
     ],
     demoBadge: "Демо-проект",
@@ -367,54 +343,59 @@ const messages = {
     projectsTitle: "Проекты",
     projectsButton: "Смотреть проекты",
     resultLabel: "Результат",
+    sampleLabel: "Образец",
+    slowNote: "Первое открытие может быть медленнее — сервер мог уснуть.",
     closedLabel: "Закрытый проект",
     videoLabel: "Смотреть видео",
     projects: [
       {
-        title: "Система для кафе и ресторана",
+        title: "Briket — производство и доставка",
         summary:
-          "Полная система для кафе. Меню и заказ по QR на столе, онлайн-заказы, отдельные панели для официанта, кухни, кассира, администратора и владельца, карта столов и отчёт закрытия дня. Ставится на телефон как приложение (PWA).",
-        result: "рабочее демо: показан путь от заказа по QR до отчёта закрытия дня",
-        linkLabels: ["Открыть демо"],
-      },
-      {
-        title: "Briket ERP",
-        summary:
-          "ERP для производства и доставки брикета (угля). Сырьё, продукция и партии, фасовка, клиенты и партнёры, заказы, оплаты, отгрузки и расходы — в одной системе.",
-        result: "сырьё, заказы, оплаты и отгрузки ведутся в одной системе",
-        linkLabels: ["Демо на сайте", "Живая система", "GitHub"],
-      },
-      {
-        title: "Black Diamond — Заказ",
-        summary:
-          "Настоящая страница заказа для клиентов брикета. Каталог, количество и корзина. Страница подключена к рабочей системе.",
-        result: "клиент выбирает количество в каталоге, кладёт в корзину и отправляет заказ",
-        linkLabels: ["Живая система"],
-      },
-      {
-        title: "Briket Mini App",
-        summary: "Telegram Mini App для доставки угольного брикета, для B2B торговых агентов.",
-        result: "агенты ведут заказы и долги внутри Telegram",
-        linkLabels: ["Демо на сайте"],
+          "Рабочая система для бизнеса угольного брикета. Сырьё, фасовка, клиенты, заказы, оплаты и отгрузки. Владелец, торговый агент и клиент — три стороны одной системы.",
+        result: "Работа владельца, агента и клиента сходится в одной системе.",
+        roles: [
+          {
+            title: "Владелец",
+            detail: "Смотрит склад, партии, заказы, оплаты и отгрузки с панели.",
+          },
+          {
+            title: "Агент",
+            detail: "Ведёт заказы и долги внутри Telegram Mini App.",
+          },
+          {
+            title: "Клиент",
+            detail: "Выбирает количество в каталоге и отправляет заказ.",
+          },
+        ],
+        linkLabels: ["Демо владельца", "Демо агента", "Живая система", "Страница клиента"],
       },
       {
         title: "Telegram-бот конкурса",
         summary:
-          "Бот приглашений для закрытого Telegram-канала. Даёт каждому личную ссылку и считает, сколько людей он привёл. Есть режимы конкурса и вебинара, админ Mini App и экспорт CSV. Настроен под реальный Telegram-канал и используется в работе.",
-        result: "приглашения считаются, администратор видит рейтинг и экспорт CSV",
+          "Бот приглашений для закрытого Telegram-канала. Даёт каждому личную ссылку. Есть режимы конкурса и вебинара, админ Mini App и экспорт CSV. Используется в реальном канале.",
+        result: "Канал считает приглашения через этот бот. Администратор берёт рейтинг и CSV из него.",
+        roles: [],
         linkLabels: ["Демо на сайте", "Открыть бота"],
+      },
+      {
+        title: "Система для кафе и ресторана",
+        summary:
+          "Полный образец для кафе. QR на столе, онлайн-заказы, панели официанта, кухни, кассира, администратора и владельца, карта столов и отчёт закрытия дня. Ставится на телефон как приложение (PWA).",
+        result: "Открыт путь от заказа по QR до отчёта закрытия дня. Настоящее кафе этим не пользуется.",
+        roles: [],
+        linkLabels: ["Открыть демо"],
       },
       {
         title: "Sport Pit — магазин спортивного питания",
         summary:
-          "Онлайн-магазин спортивного питания: работает как сайт и как Telegram Mini App. Каталог по категориям, скидки, старая цена и рейтинг, корзина и заказ. Заказ приходит в Telegram-бот и в группу филиала с кнопками статуса. 7 филиалов, покупатель начинает с ближайшего. Роли владельца, админа филиала и сотрудника, панель владельца со сравнением филиалов, бонусные баллы Sport Pit Club. Админ-панель на UZ/RU: товары с фото, клиенты и отчёты.",
+          "Образец магазина спортивного питания: сайт и Telegram Mini App. Каталог, скидки, корзина, 7 филиалов, заказ падает в группу филиала. Роли владельца, админа филиала и сотрудника, бонусы, админ-панель UZ/RU.",
         result:
-          "демо-образец: на 52 тестовых товарах показан путь от каталога до заказа в группе филиала",
+          "На 52 тестовых товарах открыт путь от каталога до заказа в группе филиала. Настоящий магазин этим не пользуется.",
+        roles: [],
         linkLabels: ["Открыть демо"],
       },
     ],
-    ticker:
-      "Telegram-боты  •  Mini App  •  ERP-системы  •  Кафе и рестораны  •  Сайты-портфолио  •  ",
+    ticker: "Telegram-боты  •  Mini App  •  Внутренние системы  •  ",
     contactKicker: "Контакты",
     contactTitle:
       "Наведём порядок в бизнес-процессах и начнём цифровизацию? Напишите мне в Telegram.",
@@ -470,14 +451,6 @@ export function content(locale: Locale) {
     aboutKicker: text.aboutKicker,
     summaryLabel: text.summaryLabel,
     nav: text.nav,
-    skills: text.skillTitles.map((title, index) => ({
-      title,
-      items: skillItems[index] ?? [],
-    })) satisfies SkillGroup[],
-    skillsKicker: text.skillsKicker,
-    skillsTitle: text.skillsTitle,
-    chipsLabel: text.chipsLabel,
-    techLabel: text.techLabel,
     services: text.services.map((service, index) => ({
       ...service,
       price: servicePrices[index] ?? "",
@@ -504,10 +477,13 @@ export function content(locale: Locale) {
         video: project.video,
         gallery: project.gallery,
         status: project.status,
-        closed: "closed" in project ? project.closed : undefined,
+        featured: "featured" in project && project.featured === true,
+        roles: translated?.roles ?? [],
         links: project.links.map((link, linkIndex) => ({
           href: link.href,
           label: translated?.linkLabels[linkIndex] ?? link.href,
+          slow: "slow" in link ? link.slow : false,
+          primary: "primary" in link ? link.primary : false,
         })),
       };
     }) satisfies ProjectView[],
@@ -515,6 +491,8 @@ export function content(locale: Locale) {
     projectsTitle: text.projectsTitle,
     projectsButton: text.projectsButton,
     resultLabel: text.resultLabel,
+    sampleLabel: text.sampleLabel,
+    slowNote: text.slowNote,
     closedLabel: text.closedLabel,
     videoLabel: text.videoLabel,
     ticker: text.ticker,

@@ -1,4 +1,6 @@
 {
   "title": "Adham Hoshimov",
-  "card": "custom"
+  "card": "custom",
+  "description": "Kichik biznes uchun Telegram bot, Mini App va ichki boshqaruv tizimi. 4 ta tizim hozir ishlatilmoqda.",
+  "publicHost": "adham-hoshimov-portfolio.vercel.app"
 }

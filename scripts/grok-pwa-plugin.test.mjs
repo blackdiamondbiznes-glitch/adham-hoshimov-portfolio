@@ -302,6 +302,31 @@ test("vercel Host without a public hostname emits no og:image", () => {
   }
 });
 
+test("site.publicHost pins og:image and og:description on a public vercel.app site", () => {
+  const prev = process.env.VITE_PUBLIC_HOSTNAME;
+  delete process.env.VITE_PUBLIC_HOSTNAME;
+  try {
+    const out = injectGrokPwaHead("<html><head><title>Adham</title></head></html>", {
+      host: "adham-hoshimov-portfolio.vercel.app",
+      site: {
+        title: "Adham Hoshimov",
+        description: "Kichik biznes uchun tizim",
+        card: "custom",
+        image: "/og.jpg",
+        publicHost: "adham-hoshimov-portfolio.vercel.app",
+      },
+    });
+    assert.match(out, /property="og:description" content="Kichik biznes uchun tizim"/);
+    assert.match(
+      out,
+      /property="og:image" content="https:\/\/adham-hoshimov-portfolio\.vercel\.app\/og\.jpg"/,
+    );
+  } finally {
+    if (prev === undefined) delete process.env.VITE_PUBLIC_HOSTNAME;
+    else process.env.VITE_PUBLIC_HOSTNAME = prev;
+  }
+});
+
 test("emits og:image for a public host and prefers a custom card", () => {
   const placeholder = injectGrokPwaHead("<html><head></head></html>", {
     appName: "Wild Race",

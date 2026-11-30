@@ -2,33 +2,16 @@ import { useEffect, useId, useRef, useState, type PointerEvent, type ReactNode }
 import { motion, useReducedMotion } from "framer-motion";
 import {
   ArrowUpRight,
-  Atom,
   Bot,
-  Braces,
-  Cloud,
-  CodeXml,
-  Database,
-  FileCode,
-  Github,
-  LifeBuoy,
   Menu,
-  Monitor,
   Moon,
-  MousePointer2,
-  PanelsTopLeft,
   Phone,
   Play,
-  QrCode,
   Send,
   Server,
   Smartphone,
-  Sparkles,
   Sun,
-  Terminal,
-  Triangle,
-  Webhook,
   X,
-  Zap,
   type LucideIcon,
 } from "lucide-react";
 import { shownValue, type ProjectView } from "@/config/portfolio";
@@ -38,53 +21,7 @@ import { About } from "@/components/portfolio/about";
 import { driveImageUrl, youtubeEmbed, youtubeId } from "@/lib/media";
 import { cn } from "@/lib/utils";
 
-const techIcons: Record<string, LucideIcon> = {
-  React: Atom,
-  TypeScript: FileCode,
-  Vite: Zap,
-  "HTML/CSS": CodeXml,
-  JavaScript: Braces,
-  "Python (FastAPI, aiogram)": Terminal,
-  "Node.js": Server,
-  Express: Server,
-  "PostgreSQL (Neon)": Database,
-  SQLite: Database,
-  Supabase: Database,
-  "Bot API": Bot,
-  "Telegram Mini App": Smartphone,
-  webhook: Webhook,
-  Render: Cloud,
-  Vercel: Triangle,
-  GitHub: Github,
-  Cursor: MousePointer2,
-  "Grok Build": Sparkles,
-  Python: Terminal,
-  aiogram: Bot,
-  PostgreSQL: Database,
-  Telegram: Send,
-  Tailwind: CodeXml,
-};
-
-const serviceIcons: LucideIcon[] = [
-  Bot,
-  Smartphone,
-  Server,
-  QrCode,
-  PanelsTopLeft,
-  LifeBuoy,
-  Monitor,
-];
-
-const heroChips = [
-  "React",
-  "TypeScript",
-  "Python",
-  "aiogram",
-  "PostgreSQL",
-  "Telegram",
-  "Vite",
-  "Tailwind",
-];
+const serviceIcons: LucideIcon[] = [Bot, Smartphone, Server];
 
 function externalProps(href: string) {
   if (/^https?:/i.test(href)) {
@@ -151,9 +88,7 @@ function SiteBody() {
       <Header active={active} />
       <main>
         <Hero />
-        <TechMarquee />
         <About />
-        <Skills />
         <Services />
         <Projects />
         <Ticker />
@@ -354,7 +289,6 @@ function Hero() {
           </a>
           </div>
         </div>
-        <ChipPile />
       </div>
     </section>
   );
@@ -428,118 +362,6 @@ function Smoke() {
   return <canvas ref={ref} className="smoke-canvas" aria-hidden="true" />;
 }
 
-function ChipPile() {
-  const { copy } = useContent();
-  const host = useRef<HTMLDivElement>(null);
-  const [live, setLive] = useState(false);
-
-  useEffect(() => {
-    const el = host.current;
-    if (!el || !desktopMotion()) return;
-    let stop = false;
-    let frame = 0;
-    let cleanup = () => {};
-
-    void import("matter-js").then((mod) => {
-      if (stop || !host.current) return;
-      const Matter = mod.default;
-      const stage = host.current;
-      const width = stage.clientWidth;
-      const height = 240;
-      const engine = Matter.Engine.create();
-      engine.gravity.y = 1.05;
-      const ground = Matter.Bodies.rectangle(width / 2, height + 18, width + 40, 40, { isStatic: true });
-      const left = Matter.Bodies.rectangle(-24, height / 2, 48, height * 2, { isStatic: true });
-      const right = Matter.Bodies.rectangle(width + 24, height / 2, 48, height * 2, { isStatic: true });
-      const nodes = [...stage.querySelectorAll<HTMLElement>("[data-chip]")];
-      const bodies = nodes.map((node, index) => {
-        const w = node.offsetWidth || 120;
-        const h = 40;
-        return Matter.Bodies.rectangle(width * 0.15 + (index % 4) * (width * 0.18), -30 - index * 46, w, h, {
-          restitution: 0.18,
-          friction: 0.35,
-          chamfer: { radius: 20 },
-          angle: (index - 3) * 0.12,
-        });
-      });
-      Matter.Composite.add(engine.world, [ground, left, right, ...bodies]);
-      const mouse = Matter.Mouse.create(stage);
-      Matter.Composite.add(
-        engine.world,
-        Matter.MouseConstraint.create(engine, {
-          mouse,
-          constraint: { stiffness: 0.18, damping: 0.1 },
-        }),
-      );
-      const runner = Matter.Runner.create();
-      Matter.Runner.run(runner, engine);
-      setLive(true);
-      const tick = () => {
-        nodes.forEach((node, index) => {
-          const body = bodies[index];
-          if (!body) return;
-          const w = node.offsetWidth;
-          node.style.transform = `translate(${body.position.x - w / 2}px, ${body.position.y - 20}px) rotate(${body.angle}rad)`;
-        });
-        frame = requestAnimationFrame(tick);
-      };
-      frame = requestAnimationFrame(tick);
-      cleanup = () => {
-        cancelAnimationFrame(frame);
-        Matter.Runner.stop(runner);
-        Matter.Engine.clear(engine);
-      };
-    });
-
-    return () => {
-      stop = true;
-      cleanup();
-    };
-  }, []);
-
-  return (
-    <div ref={host} className={cn("chip-stage mt-10", live && "is-live")} aria-label={copy.chipsLabel}>
-      {heroChips.map((chip) => (
-        <span key={chip} data-chip className="skill-chip mr-2 mb-2 min-h-10">
-          {chip}
-        </span>
-      ))}
-    </div>
-  );
-}
-
-function TechMarquee() {
-  const { copy } = useContent();
-  const items = copy.skills.flatMap((group) => group.items);
-  const rowA = items.filter((_, index) => index % 2 === 0);
-  const rowB = items.filter((_, index) => index % 2 === 1);
-  return (
-    <section aria-label={copy.techLabel} className="border-y line py-6">
-      <MarqueeRow items={rowA} />
-      <MarqueeRow items={rowB.length ? rowB : rowA} reverse />
-    </section>
-  );
-}
-
-function MarqueeRow({ items, reverse = false }: { items: string[]; reverse?: boolean }) {
-  const loop = [...items, ...items];
-  return (
-    <div className="marquee-mask py-2">
-      <div className={cn("marquee-track gap-10 px-4", reverse && "marquee-rev")}>
-        {loop.map((item, index) => {
-          const Icon = techIcons[item] ?? Sparkles;
-          return (
-            <span key={`${item}-${index}`} className="inline-flex items-center gap-2 text-sm font-medium soft">
-              <Icon className="size-4 muted" aria-hidden="true" />
-              {item}
-            </span>
-          );
-        })}
-      </div>
-    </div>
-  );
-}
-
 function Fade({
   children,
   className,
@@ -560,47 +382,6 @@ function Fade({
     >
       {children}
     </motion.div>
-  );
-}
-
-function Skills() {
-  const { copy } = useContent();
-  const spans = ["md:col-span-4", "md:col-span-2", "md:col-span-2", "md:col-span-3", "md:col-span-3"];
-  return (
-    <section id="konikmalar" className="scroll-mt-28">
-      <div className="mx-auto max-w-6xl px-5 py-20 md:py-28">
-        <Fade>
-          <p className="kicker">{copy.skillsKicker}</p>
-          <h2 className="section-title mt-3">{copy.skillsTitle}</h2>
-        </Fade>
-        <div className="mt-10 grid gap-3 md:grid-cols-6">
-          {copy.skills.map((group, index) => (
-            <Fade key={group.title} delay={index * 0.06} className={spans[index]}>
-              <SkillCard title={group.title} items={group.items} />
-            </Fade>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function SkillCard({ title, items }: { title: string; items: readonly string[] }) {
-  return (
-    <article className="glass h-full p-5 transition-colors duration-300">
-      <h3 className="text-lg font-semibold tracking-tight">{title}</h3>
-      <ul className="mt-4 space-y-2.5">
-        {items.map((item) => {
-          const Icon = techIcons[item] ?? Sparkles;
-          return (
-            <li key={item} className="flex items-center gap-2.5 fg text-base">
-              <Icon className="size-4 shrink-0 accent-icon" aria-hidden="true" />
-              {item}
-            </li>
-          );
-        })}
-      </ul>
-    </article>
   );
 }
 
@@ -661,7 +442,11 @@ function Projects() {
         </Fade>
         <ul className="mt-10 grid items-stretch gap-5 md:grid-cols-2">
           {copy.projects.map((project, index) => (
-            <Fade key={project.id} delay={index * 0.06} className="h-full">
+            <Fade
+              key={project.id}
+              delay={index * 0.06}
+              className={project.featured ? "h-full md:col-span-2" : "h-full"}
+            >
               <ProjectCard project={project} />
             </Fade>
           ))}
@@ -697,8 +482,19 @@ function ProjectCard({ project }: { project: ProjectView }) {
         </span>
         <h3 className="mt-3 text-2xl font-semibold tracking-tight">{project.title}</h3>
         <p className="mt-3 text-base leading-relaxed muted">{project.summary}</p>
+        {project.roles.length > 0 ? (
+          <ul className="mt-4 grid gap-3 sm:grid-cols-3">
+            {project.roles.map((role) => (
+              <li key={role.title} className="rounded-2xl border border-[color:var(--pf-line)] p-3">
+                <p className="text-sm font-semibold fg">{role.title}</p>
+                <p className="mt-1 text-sm leading-relaxed muted">{role.detail}</p>
+              </li>
+            ))}
+          </ul>
+        ) : null}
         <p className="mt-3 text-base leading-relaxed soft">
-          {copy.resultLabel}: {project.result}
+          <span className="font-semibold fg">{demo ? copy.sampleLabel : copy.resultLabel}: </span>
+          {project.result}
           {shownValue(project.metric) ? ` — ${shownValue(project.metric)}` : ""}
         </p>
         <Gallery urls={project.gallery} title={project.title} />
@@ -714,6 +510,7 @@ function ProjectCard({ project }: { project: ProjectView }) {
         <div className="mt-auto flex flex-wrap gap-2 pt-6">
           {project.links.map((link) => {
             const external = /^https?:/i.test(link.href);
+            const accent = link.primary || link.href.startsWith("/");
             return (
               <a
                 key={link.href}
@@ -721,9 +518,7 @@ function ProjectCard({ project }: { project: ProjectView }) {
                 {...externalProps(link.href)}
                 className={cn(
                   "btn inline-flex min-h-11 items-center gap-1.5 rounded-full px-4 text-sm font-medium",
-                  link.href.startsWith("/")
-                    ? "accent-fill"
-                    : "ghost",
+                  accent ? "accent-fill" : "ghost",
                 )}
               >
                 {link.label}
@@ -747,6 +542,9 @@ function ProjectCard({ project }: { project: ProjectView }) {
             </span>
           ) : null}
         </div>
+        {project.links.some((link) => link.slow) ? (
+          <p className="mt-3 text-sm leading-relaxed muted">{copy.slowNote}</p>
+        ) : null}
       </div>
     </article>
   );
