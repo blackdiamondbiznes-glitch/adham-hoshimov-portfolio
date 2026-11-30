@@ -257,6 +257,7 @@ const messages = {
           "O'qituvchi va o'quv markazlari uchun dars jurnali. Guruhlar, o'quvchilar, haftalik jadval (oflayn, onlayn yoki aralash), tezkor davomat (keldi, kelmadi, sababli), oylik to'lov va qarzdorlik, e'lonlar, uy vazifasi va hisobotlar bitta tizimda. O'quvchi portali guruh kodi va PIN orqali ochiladi: dars materiallari, jadval, vazifa topshirish, o'sish ko'rsatkichlari va to'lov holati. Kirish Google yoki email/parol bilan, 14 kunlik bepul sinov. Interfeys o'zbek, rus va ingliz tillarida, kunduzgi va tungi ko'rinish bor.",
         result:
           "jonli tizim: o'qituvchi paneli va o'quvchi portali Cloudflare Workers'da ishlaydi, ma'lumotlar Neon Postgres'da saqlanadi",
+        roles: [],
         linkLabels: ["Jonli tizim"],
       },
     ],
@@ -418,6 +419,7 @@ const messages = {
           "Журнал занятий для преподавателей и учебных центров. Группы, ученики, недельное расписание (офлайн, онлайн или смешанный формат), быстрая посещаемость (был, не был, по причине), ежемесячные оплаты и задолженность, объявления, домашние задания и отчёты — в одной системе. Портал ученика открывается по коду группы и PIN: материалы, расписание, сдача заданий, прогресс и статус оплаты. Вход через Google или email/пароль, 14 дней бесплатного пробного периода. Интерфейс на узбекском, русском и английском, есть дневная и ночная тема.",
         result:
           "живая система: панель преподавателя и портал ученика работают на Cloudflare Workers, данные хранятся в Neon Postgres",
+        roles: [],
         linkLabels: ["Живая система"],
       },
     ],
